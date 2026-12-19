@@ -32,6 +32,10 @@ fi
 echo ">> Creating NUnit project '$PROJECT' targeting $TFM"
 dotnet new nunit -n "$PROJECT" -f "$TFM" -o .
 
+echo ">> Creating solution"
+dotnet new sln -n "$PROJECT" -o .
+dotnet sln add "$PROJECT.csproj"
+
 # Remove the template's sample test
 rm -f UnitTest1.cs Tests.cs
 
