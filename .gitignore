@@ -7,6 +7,33 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/Dotnet.gitignore
 
+# macOS
+.DS_Store
+
+# Reqnroll generated code-behind (regenerated on every build)
+*.feature.cs
+
+# Playwright output
+test-results/
+playwright-report/
+trace.zip
+*.trace.zip
+
+# Playwright saved login state (can contain session tokens)
+playwright/.auth/
+*storageState*.json
+
+# Local config and secrets
+.env.*
+!.env.example
+appsettings.*.local.json
+*.runsettings.user
+
+# IDE and user files
+.vs/
+.vscode/
+*.user
+*.suo
 .idea/
 
 # Build results
