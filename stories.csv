@@ -1,0 +1,35 @@
+"title","body","labels","assignee"
+"Tag scenarios as smoke and regression and run them by tag","As a tester, I want scenarios tagged @smoke or @regression, so I can run a quick subset on every change and the full suite less often.
+
+Acceptance criteria:
+- Existing scenarios in Search.feature are tagged
+- `dotnet test --filter ""Category=smoke""` runs only the smoke scenarios
+- The tagging convention and filter commands are documented in the README","testing",""
+"Run scenarios in parallel","As a developer, I want scenarios to run in parallel, so the suite finishes faster as it grows.
+
+Acceptance criteria:
+- Parallel execution is enabled for NUnit and Reqnroll
+- Each scenario has its own browser context and no shared state
+- Screenshot filenames never collide between parallel scenarios
+- The full suite passes repeatedly with parallelism on","testing,enhancement",""
+"Generate an HTML test report","As a team member, I want a readable HTML report of each test run, so I can review results without reading console output.
+
+Acceptance criteria:
+- A report is generated after `dotnet test`, listing features, scenarios, steps and pass/fail status
+- Failure screenshots are linked from the report
+- The report is ignored by git and uploaded as a CI artifact
+- The command to open it is documented in the README","testing,tooling",""
+"Add automated accessibility checks","As a tester, I want automated accessibility checks on key pages, so common issues like missing labels or poor contrast are caught early.
+
+Acceptance criteria:
+- An accessibility scanning library is added to the project
+- A reusable step or page object method scans the current page
+- A scenario fails when serious or critical violations are found
+- Violations are written to the test output with the affected elements","testing,enhancement",""
+"Set up test data through API calls","As a tester, I want scenario setup and cleanup to use API calls instead of the UI, so tests are faster and less flaky.
+
+Acceptance criteria:
+- A helper in Journeys/ or Models/ uses Playwright's API request context to create and delete test data
+- Test data models live in Models/
+- A Before hook creates the data and an After hook cleans it up
+- At least one scenario uses it, and no UI steps are needed for setup","testing,enhancement",""
