@@ -18,7 +18,11 @@ public class PlaywrightHooks
     public async Task BeforeScenario()
     {
         _playwright = await Playwright.CreateAsync();
-        _browser = await _playwright.Chromium.LaunchAsync(new() { Headless = true });
+        _browser = await _playwright.Chromium.LaunchAsync(new()
+        {
+            Headless = false,
+            SlowMo = 0
+        });
         _context = await _browser.NewContextAsync();
         var page = await _context.NewPageAsync();
 
